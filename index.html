@@ -1,0 +1,656 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090b25">
+<title>Happy New Year 2027 - For Hương ❤️</title>
+
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ margin:0;min-height:100vh;overflow-x:hidden;
+ color:white;font-family:Georgia,serif;
+ background:radial-gradient(ellipse at 50% 85%,#59366d,#191a46 55%,#070b22);
+}
+button{font-family:inherit}
+#fx{position:fixed;inset:0;width:100%;height:100%;z-index:4;pointer-events:none}
+#stars,#snow,#hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+#stars{z-index:1}
+#snow{z-index:5}
+#hearts{z-index:6}
+
+.aurora{
+ position:fixed;top:0;left:-30%;width:160%;height:60%;
+ background:linear-gradient(110deg,transparent,#54e9d522,#a77aff33,transparent,#50d8c522);
+ filter:blur(35px);opacity:.8;
+ animation:aurora 12s ease-in-out infinite alternate;
+ pointer-events:none;z-index:0;
+}
+@keyframes aurora{
+ from{transform:translateX(-5%) skewX(-15deg);opacity:.3}
+ to{transform:translateX(5%) skewX(15deg);opacity:.9}
+}
+.star{
+ position:absolute;width:2px;height:2px;background:white;
+ border-radius:50%;box-shadow:0 0 10px white;
+ animation:twinkle 2s infinite alternate;
+}
+@keyframes twinkle{to{opacity:.15;transform:scale(.4)}}
+.snowflake{
+ position:absolute;top:-20px;color:white;
+ text-shadow:0 0 10px white;
+ animation:snowfall linear infinite;
+}
+@keyframes snowfall{
+ to{transform:translate3d(50px,110vh,0) rotate(360deg)}
+}
+.heart{
+ position:absolute;bottom:-30px;color:#ff9dcc;
+ animation:heartup 7s linear forwards;
+ text-shadow:0 0 15px #ff75c5;
+}
+@keyframes heartup{
+ to{transform:translateY(-110vh) rotate(40deg);opacity:0}
+}
+
+/* PHONG BI */
+#intro{
+ position:fixed;inset:0;z-index:20;
+ display:flex;align-items:center;justify-content:center;
+ text-align:center;padding:20px;
+ background:radial-gradient(circle,#54346b,#111433 75%);
+ transition:opacity 1.4s,visibility 1.4s;
+}
+#intro.hide{opacity:0;visibility:hidden;pointer-events:none}
+.intro-box{max-width:440px;width:100%}
+.intro-title{
+ font-size:clamp(27px,6vw,42px);
+ color:#ffe4aa;text-shadow:0 0 25px #ff9ed3;
+}
+.intro-text{color:#f2d9ef;line-height:1.8}
+.envelope{
+ width:245px;height:160px;margin:35px auto;
+ position:relative;cursor:pointer;
+ filter:drop-shadow(0 15px 25px #0009);
+ perspective:700px;
+}
+.env-body{position:absolute;inset:0;background:#c77e9d;border-radius:8px}
+.env-left{position:absolute;inset:0;background:#e9a9c2;clip-path:polygon(0 0,50% 55%,0 100%)}
+.env-right{position:absolute;inset:0;background:#b9658b;clip-path:polygon(100% 0,50% 55%,100% 100%)}
+.env-bottom{position:absolute;inset:0;background:#e7a1b9;clip-path:polygon(0 100%,50% 48%,100% 100%)}
+.env-top{
+ position:absolute;inset:0;background:#f3c0d3;
+ clip-path:polygon(0 0,100% 0,50% 65%);
+ transform-origin:top;transition:transform .9s;
+}
+.envelope.open .env-top{transform:rotateX(180deg)}
+.seal{position:absolute;top:53%;left:50%;transform:translate(-50%,-50%);font-size:38px;z-index:3}
+
+button{
+ border:1px solid #ffe4b9;border-radius:30px;
+ padding:13px 23px;background:linear-gradient(135deg,#b96ca6,#7354b4);
+ color:white;font-weight:bold;font-size:15px;cursor:pointer;
+ box-shadow:0 5px 25px #0006;transition:.25s;
+}
+button:hover{transform:translateY(-3px);filter:brightness(1.2)}
+button:focus-visible{outline:2px solid white;outline-offset:4px}
+
+/* NOI DUNG */
+#main{
+ position:relative;z-index:3;text-align:center;
+ padding:35px 15px 30px;opacity:0;transition:opacity 2s;
+}
+#main.show{opacity:1}
+.eyebrow{font:12px Arial;letter-spacing:6px;color:#e7d5ff}
+h1{
+ font-size:clamp(32px,7vw,68px);margin:15px 0 0;
+ color:#ffe3a0;text-shadow:0 0 15px #ffca6e,0 0 45px #ff8dbf;
+ animation:titleGlow 3s infinite alternate;
+}
+@keyframes titleGlow{
+ to{text-shadow:0 0 30px #ffe6a0,0 0 75px #ff74c3}
+}
+.year{
+ font:bold clamp(50px,10vw,90px) Arial;
+ letter-spacing:12px;color:#ffb9df;
+ text-shadow:0 0 35px #ff75c3;
+}
+.subtitle{font-style:italic;color:#f4dfff;font-size:18px}
+
+/* CANH CO TICH */
+.world{
+ width:min(700px,100%);height:390px;
+ margin:5px auto 0;position:relative;perspective:1000px;
+}
+.world-inner{
+ position:absolute;inset:0;transform-style:preserve-3d;
+ animation:worldFloat 6s ease-in-out infinite;
+}
+@keyframes worldFloat{
+ 0%,100%{transform:rotateX(2deg) rotateY(-3deg) translateY(0)}
+ 50%{transform:rotateX(-2deg) rotateY(3deg) translateY(-8px)}
+}
+.moon{
+ position:absolute;right:14%;top:6%;width:82px;height:82px;
+ border-radius:50%;
+ background:radial-gradient(circle at 35% 30%,#fffde6,#ffe0a0 65%,#dca9b4);
+ box-shadow:0 0 35px 12px #ffe9a266;
+}
+.cloud{
+ position:absolute;width:120px;height:32px;border-radius:50px;
+ background:#b5a4dc22;filter:blur(5px);
+ animation:cloudMove 15s ease-in-out infinite alternate;
+}
+.cloud:before,.cloud:after{
+ content:"";position:absolute;background:inherit;border-radius:50%;
+ width:55px;height:45px;top:-18px;left:20px;
+}
+.cloud:after{left:55px;top:-10px;width:65px;height:40px}
+.cloud.one{top:27%;left:8%}
+.cloud.two{top:17%;right:5%;animation-delay:-7s}
+@keyframes cloudMove{to{transform:translateX(45px)}}
+.ground{
+ position:absolute;bottom:0;left:2%;width:96%;height:34%;
+ background:linear-gradient(170deg,#627c9d,#263b65 55%,#17294d);
+ border-radius:50% 50% 15% 15%;
+ box-shadow:0 -10px 35px #9fdaff22;
+ transform:rotateX(12deg);
+}
+.house{
+ position:absolute;bottom:22%;left:50%;
+ width:225px;height:150px;
+ transform:translateX(-50%) translateZ(35px);
+ transform-style:preserve-3d;
+}
+.house-body{
+ position:absolute;bottom:0;width:100%;height:125px;
+ background:linear-gradient(90deg,#814b69,#d58b87 50%,#98566f);
+ border:3px solid #f5d4a6;
+ box-shadow:inset 0 0 30px #542b5d,0 0 40px #ffcf8a66;
+}
+.house-side{
+ position:absolute;right:-30px;bottom:0;width:30px;height:125px;
+ background:linear-gradient(#92556d,#593852);
+ transform:skewY(-24deg);transform-origin:left;
+}
+.roof{
+ position:absolute;top:-100px;left:-24px;width:0;height:0;
+ border-left:136px solid transparent;
+ border-right:136px solid transparent;
+ border-bottom:105px solid #693d73;
+ filter:drop-shadow(0 7px 0 #e5b38e);
+}
+.roof-side{
+ position:absolute;top:-99px;right:-24px;
+ width:30px;height:105px;background:#4a2c5a;
+ transform:skewY(-50deg);
+}
+.chimney{
+ position:absolute;right:38px;top:-119px;
+ width:25px;height:58px;
+ background:linear-gradient(90deg,#7e4966,#bd7980);
+ border:3px solid #efc69e;
+}
+.smoke{
+ position:absolute;right:37px;top:-150px;
+ width:18px;height:18px;border-radius:50%;
+ background:#eee5ff77;filter:blur(6px);
+ animation:smoke 3s infinite;
+}
+@keyframes smoke{
+ to{transform:translate(20px,-55px) scale(2.5);opacity:0}
+}
+.window{
+ position:absolute;top:32px;width:46px;height:54px;
+ background:linear-gradient(135deg,#fff7c5,#ffcf69);
+ border:6px solid #70415e;
+ box-shadow:0 0 25px 10px #ffe28b99,inset 0 0 15px white;
+ animation:windowLight 2s infinite alternate;
+}
+.window.left{left:22px}.window.right{right:22px}
+@keyframes windowLight{
+ to{box-shadow:0 0 40px 15px #fff0a5,inset 0 0 20px white}
+}
+.window:before,.window:after{content:"";position:absolute;background:#905b65}
+.window:before{width:3px;height:100%;left:50%}
+.window:after{height:3px;width:100%;top:50%}
+.door{
+ position:absolute;bottom:0;left:89px;width:48px;height:78px;
+ background:linear-gradient(90deg,#54304e,#9d5c70);
+ border:4px solid #70415e;border-bottom:0;
+ border-radius:25px 25px 0 0;
+}
+.door:after{
+ content:"";position:absolute;right:6px;top:42px;
+ width:5px;height:5px;border-radius:50%;background:#ffe7a1;
+}
+.tree{
+ position:absolute;bottom:17%;width:0;height:0;
+ border-left:39px solid transparent;
+ border-right:39px solid transparent;
+ border-bottom:125px solid #164c4a;
+ filter:drop-shadow(0 0 12px #9dffe344);
+}
+.tree:before{
+ content:"";position:absolute;top:37px;left:-30px;
+ border-left:30px solid transparent;border-right:30px solid transparent;
+ border-bottom:90px solid #22635b;
+}
+.tree:after{
+ content:"";position:absolute;top:72px;left:-20px;
+ border-left:20px solid transparent;border-right:20px solid transparent;
+ border-bottom:65px solid #34776a;
+}
+.tree.a{left:12%}.tree.b{right:10%;transform:scale(.85)}
+.tree.c{left:27%;transform:scale(.55)}
+.tree.d{right:27%;transform:scale(.6)}
+.lantern{
+ position:absolute;bottom:24%;left:20%;width:12px;height:12px;
+ border-radius:50%;background:#ffe6a0;
+ box-shadow:0 0 20px 8px #ffdc7a;
+ animation:twinkle 1.5s infinite alternate;
+}
+.lantern.b{left:auto;right:19%;bottom:27%}
+
+/* LOI CHUC */
+.card{
+ width:min(670px,95%);margin:0 auto;padding:25px 22px;
+ border:1px solid #ffe4c277;border-radius:25px;
+ background:linear-gradient(135deg,#ffffff1b,#ffffff08);
+ backdrop-filter:blur(12px);
+ box-shadow:0 15px 50px #05071d88,inset 0 0 25px #ffffff0d;
+}
+.card h2{
+ font-size:clamp(23px,4vw,34px);color:#ffe5ac;
+ text-shadow:0 0 20px #ff9bc8;
+}
+.card p{font-size:clamp(15px,2.7vw,19px);line-height:1.9;color:#fff1f8}
+.signature{font-style:italic;color:#ffc0dc;font-size:20px}
+.controls{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:20px}
+#status{font:12px Arial;color:#f3dff7;margin-top:13px;min-height:18px}
+
+/* YOUTUBE */
+.youtube-music{
+ max-width:390px;margin:24px auto 5px;padding:15px;
+ border:1px solid #ffe4c277;border-radius:20px;
+ background:#ffffff12;backdrop-filter:blur(12px);
+ box-shadow:0 10px 30px #0005;
+}
+.youtube-music p{color:#ffe5b5;font-size:15px}
+#player{
+ width:100%;aspect-ratio:16/9;
+ border:0;border-radius:12px;background:#17152b;
+ overflow:hidden;
+}
+.music-note{font:12px Arial;color:#dfcce9;margin-top:10px}
+
+footer{font:11px Arial;letter-spacing:4px;color:#d7c5e8aa;margin:24px}
+
+@media(max-width:600px){
+ .world{height:310px;transform:scale(.92);transform-origin:top center;margin-bottom:-20px}
+ .house{transform:translateX(-50%) translateZ(25px) scale(.82)}
+ .tree.a{left:4%}.tree.b{right:3%}
+ #main{padding-top:25px}
+ .card{padding:20px 15px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important}
+}
+</style>
+</head>
+
+<body>
+<div class="aurora"></div>
+<canvas id="fx"></canvas>
+<div id="stars"></div>
+<div id="snow"></div>
+<div id="hearts"></div>
+
+<!-- PHONG BI -->
+<section id="intro">
+ <div class="intro-box">
+  <div class="intro-title">Một món quà dành cho Hương ❤️</div>
+  <p class="intro-text">
+   Giữa hàng triệu vì sao trên bầu trời,<br>
+   anh muốn dành điều đặc biệt nhất cho em.
+  </p>
+
+  <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Mở phong bì">
+   <div class="env-body"></div>
+   <div class="env-left"></div>
+   <div class="env-right"></div>
+   <div class="env-bottom"></div>
+   <div class="env-top"></div>
+   <div class="seal">❤️</div>
+  </div>
+
+  <button id="openGift">MỞ MÓN QUÀ CỦA ANH ✨</button>
+  <p class="intro-text">Chạm để khám phá nhé, Hương!</p>
+ </div>
+</section>
+
+<!-- WEBSITE -->
+<main id="main">
+ <div class="eyebrow">A LITTLE WISH, JUST FOR YOU</div>
+ <h1>HAPPY NEW YEAR</h1>
+ <div class="year">2027</div>
+ <div class="subtitle">A magical night for Hương ✨</div>
+
+ <div class="world">
+  <div class="world-inner">
+   <div class="moon"></div>
+   <div class="cloud one"></div>
+   <div class="cloud two"></div>
+   <div class="tree a"></div>
+   <div class="tree b"></div>
+   <div class="tree c"></div>
+   <div class="tree d"></div>
+   <div class="ground"></div>
+   <div class="house">
+    <div class="house-body"></div>
+    <div class="house-side"></div>
+    <div class="roof"></div>
+    <div class="roof-side"></div>
+    <div class="chimney"></div>
+    <div class="smoke"></div>
+    <div class="window left"></div>
+    <div class="window right"></div>
+    <div class="door"></div>
+   </div>
+   <div class="lantern"></div>
+   <div class="lantern b"></div>
+  </div>
+ </div>
+
+ <section class="card">
+  <h2>Chúc Mừng Năm Mới, Hương ❤️</h2>
+  <p>
+   Chúc em một năm mới thật hạnh phúc.
+   Cảm ơn em đã xuất hiện trong cuộc đời anh.
+   Mong rằng chúng ta sẽ luôn nắm tay nhau
+   đi qua mọi mùa năm mới. ❤️
+  </p>
+  <div class="signature">Thương em thật nhiều! ❤️</div>
+
+  <div class="controls">
+   <button id="musicBtn">♫ Bật nhạc năm mới</button>
+   <button id="fireBtn">🎆 Pháo hoa dành cho em</button>
+  </div>
+
+  <div class="youtube-music">
+   <p>🎵 Một giai điệu năm mới dành riêng cho Hương</p>
+   <div id="player"></div>
+   <div class="music-note">
+    Nhạc được phát trực tiếp từ YouTube.
+   </div>
+  </div>
+
+  <div id="status">Một món quà nhỏ từ anh dành cho em. ❤️</div>
+ </section>
+
+ <footer>MADE WITH LOVE • 2027</footer>
+</main>
+
+<script>
+(()=>{
+ const $=id=>document.getElementById(id);
+
+ // SAO
+ for(let i=0;i<110;i++){
+  const s=document.createElement('i');
+  s.className='star';
+  s.style.left=Math.random()*100+'%';
+  s.style.top=Math.random()*80+'%';
+  s.style.animationDelay=Math.random()*3+'s';
+  s.style.opacity=.3+Math.random()*.7;
+  $('stars').appendChild(s);
+ }
+
+ // TUYET
+ for(let i=0;i<45;i++){
+  const f=document.createElement('span');
+  f.className='snowflake';
+  f.textContent='❄';
+  f.style.left=Math.random()*100+'%';
+  f.style.fontSize=(7+Math.random()*13)+'px';
+  f.style.animationDuration=(8+Math.random()*15)+'s';
+  f.style.animationDelay=(-Math.random()*20)+'s';
+  $('snow').appendChild(f);
+ }
+
+ // PHAO HOA
+ const canvas=$('fx'),ctx=canvas.getContext('2d');
+ let W,H,D,rockets=[],sparks=[];
+
+ function resize(){
+  D=Math.min(devicePixelRatio||1,2);
+  W=innerWidth;H=innerHeight;
+  canvas.width=W*D;
+  canvas.height=H*D;
+  ctx.setTransform(D,0,0,D,0,0);
+ }
+ addEventListener('resize',resize);
+ resize();
+
+ function burst(x,y,hue){
+  for(let i=0;i<110;i++){
+   const a=Math.PI*2*i/110;
+   const speed=1.2+Math.random()*5;
+   sparks.push({
+    x,y,px:x,py:y,
+    vx:Math.cos(a)*speed,
+    vy:Math.sin(a)*speed,
+    life:65+Math.random()*40,
+    hue:hue+Math.random()*35,
+    size:1+Math.random()*2
+   });
+  }
+ }
+
+ function launch(x=Math.random()*W,y=H*(.12+Math.random()*.43)){
+  rockets.push({
+   x,y:H+5,target:y,
+   vx:(Math.random()-.5)*1.6,
+   vy:-8-Math.random()*2,
+   hue:Math.random()*360
+  });
+ }
+
+ function animate(){
+  ctx.clearRect(0,0,W,H);
+
+  rockets=rockets.filter(r=>{
+   r.x+=r.vx;r.y+=r.vy;r.vy+=.045;
+   ctx.fillStyle=`hsl(${r.hue},100%,80%)`;
+   ctx.shadowBlur=15;
+   ctx.shadowColor=ctx.fillStyle;
+   ctx.beginPath();
+   ctx.arc(r.x,r.y,3,0,Math.PI*2);
+   ctx.fill();
+   ctx.shadowBlur=0;
+
+   if(r.y<=r.target||r.vy>=-1){
+    burst(r.x,r.y,r.hue);
+    return false;
+   }
+   return true;
+  });
+
+  sparks=sparks.filter(p=>{
+   p.px=p.x;p.py=p.y;
+   p.x+=p.vx;p.y+=p.vy;
+   p.vx*=.985;p.vy=p.vy*.985+.045;
+   p.life--;
+
+   ctx.globalAlpha=Math.max(0,p.life/105);
+   ctx.strokeStyle=`hsl(${p.hue},100%,70%)`;
+   ctx.shadowBlur=8;
+   ctx.shadowColor=ctx.strokeStyle;
+   ctx.lineWidth=p.size;
+   ctx.beginPath();
+   ctx.moveTo(p.px,p.py);
+   ctx.lineTo(p.x,p.y);
+   ctx.stroke();
+   ctx.shadowBlur=0;
+
+   return p.life>0;
+  });
+
+  ctx.globalAlpha=1;
+  requestAnimationFrame(animate);
+ }
+ animate();
+
+ let fireTimer=null;
+ function startFireworks(){
+  if(fireTimer)return;
+  fireTimer=setInterval(()=>launch(),950);
+ }
+
+ // TRAI TIM
+ let heartTimer=null;
+ function showHeart(){
+  const h=document.createElement('span');
+  h.className='heart';
+  h.textContent='❤';
+  h.style.left=Math.random()*100+'%';
+  h.style.fontSize=(15+Math.random()*24)+'px';
+  $('hearts').appendChild(h);
+  setTimeout(()=>h.remove(),7200);
+ }
+
+ // YOUTUBE IFRAME API
+ let player=null;
+ let playerReady=false;
+ let pendingPlay=false;
+ let musicOn=false;
+
+ function onYouTubeIframeAPIReady(){
+  player=new YT.Player('player',{
+   width:'100%',
+   height:'100%',
+   videoId:'Thf6-faRGI4',
+   playerVars:{
+    autoplay:0,
+    playsinline:1,
+    rel:0,
+    controls:1
+   },
+   events:{
+    onReady:()=>{
+     playerReady=true;
+     if(pendingPlay)playYouTube();
+    },
+    onStateChange:(event)=>{
+     if(event.data===YT.PlayerState.PLAYING){
+      musicOn=true;
+      $('musicBtn').textContent='Ⅱ Tạm dừng nhạc';
+      $('status').textContent='Giai điệu năm mới dành riêng cho Hương ❤️';
+     }
+     if(event.data===YT.PlayerState.PAUSED ||
+        event.data===YT.PlayerState.ENDED){
+      musicOn=false;
+      $('musicBtn').textContent='♫ Bật nhạc năm mới';
+     }
+    },
+    onError:()=>{
+     musicOn=false;
+     $('status').textContent='YouTube không cho phép phát video này. Hãy thử mở trực tiếp trên YouTube.';
+     $('musicBtn').textContent='♫ Thử phát nhạc lại';
+    }
+   }
+  });
+ }
+
+ window.onYouTubeIframeAPIReady=onYouTubeIframeAPIReady;
+
+ const ytScript=document.createElement('script');
+ ytScript.src='https://www.youtube.com/iframe_api';
+ ytScript.async=true;
+ document.head.appendChild(ytScript);
+
+ function playYouTube(){
+  if(!playerReady){
+   pendingPlay=true;
+   $('status').textContent='Đang tải trình phát nhạc...';
+   return;
+  }
+  pendingPlay=false;
+  player.playVideo();
+  musicOn=true;
+  $('musicBtn').textContent='Ⅱ Tạm dừng nhạc';
+ }
+
+ function pauseYouTube(){
+  if(playerReady)player.pauseVideo();
+  musicOn=false;
+  $('musicBtn').textContent='♫ Bật nhạc năm mới';
+  $('status').textContent='Nhạc đang tạm dừng.';
+ }
+
+ // MO PHONG BI
+ let opened=false;
+
+ function openGift(){
+  if(opened)return;
+  opened=true;
+
+  $('envelope').classList.add('open');
+
+  // Yeu cau phat nhac sau thao tac cua nguoi dung
+  playYouTube();
+
+  // Phao hoa khai mac
+  for(let i=0;i<12;i++){
+   setTimeout(()=>{
+    launch(W*(.1+Math.random()*.8),H*.2);
+   },i*140);
+  }
+
+  setTimeout(()=>{
+   $('intro').classList.add('hide');
+   $('main').classList.add('show');
+   startFireworks();
+   heartTimer=setInterval(showHeart,850);
+  },950);
+ }
+
+ $('openGift').addEventListener('click',openGift);
+ $('envelope').addEventListener('click',openGift);
+
+ $('envelope').addEventListener('keydown',e=>{
+  if(e.key==='Enter'||e.key===' '){
+   e.preventDefault();
+   openGift();
+  }
+ });
+
+ // NUT NHAC
+ $('musicBtn').addEventListener('click',()=>{
+  if(musicOn)pauseYouTube();
+  else playYouTube();
+ });
+
+ // NUT PHAO HOA
+ $('fireBtn').addEventListener('click',()=>{
+  startFireworks();
+  for(let i=0;i<12;i++){
+   setTimeout(()=>{
+    launch(
+     W*(.08+Math.random()*.84),
+     H*(.12+Math.random()*.4)
+    );
+   },i*150);
+  }
+ });
+
+})();
+</script>
+</body>
+</html>
+
+
+
